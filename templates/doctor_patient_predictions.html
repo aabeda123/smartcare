@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Predictions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/doctor/dashboard">🏥 SmartCare</a>
+        <div class="collapse navbar-collapse justify-content-end">
+            <a href="/doctor/patients" class="btn btn-light btn-sm me-2">Back to Patients</a>
+            <a href="/doctor/logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Predictions for {{ patient.name }}</h2>
+
+    {% if predictions %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Date</th>
+                        <th>Glucose</th>
+                        <th>BMI</th>
+                        <th>Result</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pred in predictions %}
+                    <tr>
+                        <td>{{ pred.prediction_date.strftime('%d-%m-%Y %H:%M') }}</td>
+                        <td>{{ pred.glucose }}</td>
+                        <td>{{ pred.bmi }}</td>
+                        <td>
+                            {% if pred.result == 1 %}
+                                <span class="badge bg-danger">High Risk</span>
+                            {% else %}
+                                <span class="badge bg-success">Normal</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ pred.status }}</td>
+                        <td>
+                            <a href="/doctor/add-consultation/{{ patient._id }}" class="btn btn-sm btn-success">Add Consultation</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">No predictions found for this patient.</div>
+    {% endif %}
+
+    <a href="/doctor/patients" class="btn btn-secondary">← Back to Patients</a>
+
+</div>
+
+</body>
+</html>

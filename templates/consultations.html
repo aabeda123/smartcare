@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Consultations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/dashboard">🏥 SmartCare</a>
+        <div class="collapse navbar-collapse justify-content-end">
+            <a href="/dashboard" class="btn btn-light btn-sm me-2">Dashboard</a>
+            <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">📝 My Consultations</h2>
+
+    {% if consultations %}
+        {% for cons in consultations %}
+        <div class="card shadow p-4 mb-3">
+            <h5>Doctor: {{ cons.doctor_name }}</h5>
+            <p><strong>Date:</strong> {{ cons.consultation_date.strftime('%d-%m-%Y %H:%M') }}</p>
+            <p><strong>Diagnosis:</strong> {{ cons.diagnosis }}</p>
+            <p><strong>Prescription:</strong> {{ cons.prescription }}</p>
+            <p><strong>Notes:</strong> {{ cons.notes or 'N/A' }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info">No consultations yet.</div>
+    {% endif %}
+
+    <a href="/dashboard" class="btn btn-primary">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
